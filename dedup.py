@@ -4,8 +4,10 @@ import sys
 
 
 def normalize_key(value: str) -> str:
-    cleaned = re.sub(r"\s+", " ", value.strip().lower())
-    return re.sub(r"[^\w\s-]", "", cleaned)
+    cleaned = value.strip().lower()
+    cleaned = re.sub(r"[-_]+", " ", cleaned)
+    cleaned = re.sub(r"[^\w\s]", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def find_duplicates(csv_path: str, key_col: str) -> dict:
