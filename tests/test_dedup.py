@@ -6,7 +6,7 @@ from dedup import find_duplicates, normalize_key
 
 class DedupTest(unittest.TestCase):
     def test_normalize_and_duplicates(self):
-        self.assertEqual(normalize_key("  Gudang-A!  "), "gudang-a")
+        self.assertEqual(normalize_key("  Gudang-A!  "), "gudang a")
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "items.csv"
             p.write_text("sku,qty\nSKU-01,5\nsku 01,7\nSKU-02,1\n", encoding="utf-8")
