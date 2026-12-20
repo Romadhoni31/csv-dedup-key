@@ -10,19 +10,23 @@ def normalize_key(value: str) -> str:
 
 def find_duplicates(csv_path: str, key_col: str) -> dict:
     with open(csv_path, newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        seen = {}
-        dups = []
-        total = 0
-        for row in reader:
-            total += 1
-            raw = row.get(key_col, "")
-            norm = normalize_key(raw)
-            if norm in seen:
-                dups.append({"key": norm, "first": seen[norm], "dup": raw})
-            else:
-                seen[norm] = raw
-    return {"total_rows": total, "unique_keys": len(seen), "duplicates": dups}
+        rows = list(csv.DictReader(f))
+
+    seen = {}
+    dups = []
+    for row in rows:
+        raw = row.get(key_col, "")
+        norm = normalize_key(raw)
+        if norm in seen:
+            dups.append({"key": norm, "first": seen[norm], "dup": raw})
+        else:
+            seen[norm] = raw
+
+    return {
+        "total_rows": len(rows),
+        "unique_keys": len(seen),
+        "duplicates": dups,
+    }
 
 
 def main():
